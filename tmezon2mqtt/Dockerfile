@@ -1,15 +1,17 @@
-ARG BUILD_FROM
+ARG BUILD_FROM=python:3.12-alpine
 FROM ${BUILD_FROM}
 
-# Python + dependances (wheels musllinux dispo pour aarch64/amd64)
-RUN apk add --no-cache python3 py3-pip
+# Deps de build (au cas ou une roue manquerait pour aarch64), retirees ensuite
+RUN apk add --no-cache --virtual .build-deps \
+        gcc musl-dev libffi-dev openssl-dev python3-dev \
+    && true
 
 COPY requirements.txt /tmp/requirements.txt
-RUN pip3 install --no-cache-dir --break-system-packages -r /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+    && apk del .build-deps
 
 COPY tmezon2mqtt /app/tmezon2mqtt
-COPY run.sh /run.sh
-RUN chmod a+x /run.sh
+COPY hassio_run.py /app/hassio_run.py
 
 WORKDIR /app
-CMD [ "/run.sh" ]
+CMD [ "python", "hassio_run.py" ]

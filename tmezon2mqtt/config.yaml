@@ -1,5 +1,5 @@
 name: TMEZON to MQTT
-version: "0.1.0"
+version: "0.1.1"
 slug: tmezon2mqtt
 description: Pont local TMEZON (Tuya) vers Home Assistant via MQTT
 url: https://github.com/captn3m0du74/tmezon2mqtt
@@ -8,9 +8,8 @@ arch:
   - amd64
 startup: application
 boot: auto
-# host_network : necessaire pour joindre le moniteur sur le LAN (port 6668)
-host_network: true
-# recupere automatiquement le broker Mosquitto
+# Acces a l'API Supervisor pour recuperer le broker MQTT (Mosquitto)
+hassio_api: true
 services:
   - mqtt:need
 options:
