@@ -135,7 +135,9 @@ class MqttBridge:
 
     # --- etats ---------------------------------------------------------------
     def _set(self, name: str, value: str):
-        self.client.publish(f"{self.base}/{name}/state", value, retain=False)
+        # retain=True : l'etat (OFF au repos) survit a un redemarrage de HA,
+        # donc pas de 'unknown' au boot.
+        self.client.publish(f"{self.base}/{name}/state", value, retain=True)
 
     def trigger(self, name: str):
         """Passe un capteur a ON puis le remet a OFF apres un delai."""
